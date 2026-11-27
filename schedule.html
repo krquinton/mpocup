@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04130d">
+<link rel="icon" href="logo.png">
+<title>Day 1 Schedule · MPO Cup 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#04130d; --bg2:#071c14; --card:#0b2a1e; --soft:#071c14; --line:rgba(120,255,200,.15);
+    --ink:#eef8f2; --muted:#8fb5a2; --mint:#3ef0b0; --mint-ink:#032015; --mint-soft:rgba(62,240,176,.08);
+    --gold:#e8b84a; --gold-soft:rgba(232,184,74,.12); --silver:#c4ccd2; --bronze:#c8855a; --hl:rgba(232,184,74,.35);
+    --neg:#ff8a9a;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  a{color:var(--mint);}
+  :focus-visible{outline:2px solid var(--mint);outline-offset:3px;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* nav: same as index.html */
+  nav.top{position:sticky;top:0;z-index:30;background:rgba(4,19,13,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px;}
+  nav.top .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:800 1.15rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;min-width:0;}
+  nav.top .brand img{height:48px;width:auto;flex:none;}
+  nav.top .links{display:flex;align-items:center;gap:26px;}
+  nav.top .links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap;display:flex;align-items:center;height:72px;}
+  nav.top .links a:hover{color:#fff;}
+  nav.top .links a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--mint);}
+
+  /* page heading: same as index.html hero */
+  .hero{background:radial-gradient(900px 400px at 85% 0,rgba(18,163,107,.28),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));padding:44px 0 26px;}
+  .hero .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 20px;flex-wrap:wrap;}
+  .hero .kick{font:500 1rem 'Barlow Condensed',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere;}
+  .hero h1{margin:8px 0 6px;font:800 clamp(2.8rem,8vw,4.6rem)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em;}
+  .hero h1 em{font-style:normal;color:var(--mint);}
+  .hero .sub{color:var(--muted);font-size:1.05rem;min-height:1.5em;}
+  .live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--mint-soft);border-radius:999px;padding:6px 16px;font-size:.9rem;font-weight:600;}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(62,240,176,.7);animation:pulse 2s infinite;}
+  .dot.off{background:var(--gold);animation:none;}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(62,240,176,0);}100%{box-shadow:0 0 0 0 rgba(62,240,176,0);}}
+  @media (prefers-reduced-motion: reduce){.dot{animation:none;}}
+
+  .note{margin-top:14px;background:var(--gold-soft);color:var(--gold);border:1px solid rgba(232,184,74,.4);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;}
+
+  .tools{position:sticky;top:72px;z-index:20;background:var(--bg);padding:12px 0 10px;margin-top:6px;}
+  .search{position:relative;}
+  .search input{width:100%;font:400 16px 'Barlow',sans-serif;color:#fff;background:#0a1f17;border:1px solid var(--line);border-radius:10px;padding:13px 44px 13px 42px;}
+  .search input::placeholder{color:var(--muted);}
+  .search input:focus{outline:0;border-color:var(--mint);box-shadow:0 0 0 3px rgba(62,240,176,.2);}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none;}
+  .search button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:none;background:none;color:var(--muted);font-size:22px;cursor:pointer;border-radius:8px;display:none;}
+  .search button:hover{color:#fff;}
+  .search.has button{display:block;}
+  .chips{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;}
+  .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 16px;font:600 14px 'Barlow',sans-serif;cursor:pointer;white-space:nowrap;}
+  .chip:hover{border-color:rgba(62,240,176,.45);}
+  .chip[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--mint-ink);font-weight:700;}
+  .chip .n{opacity:.7;font-weight:500;margin-left:5px;}
+  .resline{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-top:6px;min-height:20px;}
+  .resline button{background:none;border:none;color:var(--mint);font:600 13px 'Barlow',sans-serif;cursor:pointer;padding:2px 4px;}
+  mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px;}
+  .empty{text-align:center;color:var(--muted);padding:44px 16px;background:var(--card);border:1px dashed var(--line);border-radius:14px;margin-top:10px;}
+  .empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px;}
+  .foot{text-align:center;color:var(--muted);font-size:14px;padding:32px 16px 36px;border-top:1px solid var(--line);margin-top:24px;}
+  .foot img{height:64px;width:auto;display:block;margin:0 auto 10px;}
+  .foot .u{display:block;margin-top:4px;font-size:12.5px;}
+  @media (max-width:640px){
+    .wrap{padding:0 16px;}
+    nav.top .wrap{height:64px;}
+    nav.top .brand span,nav.top .links .site,nav.top .links .d1{display:none;}
+    nav.top .brand img{height:40px;}
+    nav.top .links{gap:18px;}
+    nav.top .links a{height:64px;}
+    .tools{top:64px;}
+    .hero{padding:28px 0 18px;}
+    .hero .kick{font-size:.85rem;letter-spacing:.24em;}
+  }
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 20px;margin:10px 0 22px;}
+  .stat{border-left:3px solid var(--mint);padding:2px 0 2px 16px;}
+  .stat b{display:block;font:800 2rem/1.1 'Barlow Condensed',sans-serif;}
+  .stat span{font-size:14px;color:var(--muted);}
+
+  .table{margin:8px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .table:empty{display:none;}
+  .table:has(.empty){background:none;border:0;}
+  .table .empty{margin:0;}
+  .ghead,.grow{display:grid;grid-template-columns:72px 96px minmax(110px,1fr) minmax(130px,1.5fr) minmax(130px,1.5fr) 160px 76px;gap:12px;align-items:center;}
+  .ghead{padding:12px 18px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);}
+  .grow{padding:13px 18px;border-bottom:1px solid var(--line);}
+  .grow:last-child{border-bottom:0;}
+  .grow.playing{background:rgba(62,240,176,.07);box-shadow:inset 3px 0 0 var(--mint);}
+  .grow.done{color:var(--muted);}
+  .grow.done .tm{color:var(--ink);opacity:.8;}
+  .gno{font:800 22px/1 'Barlow Condensed',sans-serif;}
+  .est{font-weight:700;font-variant-numeric:tabular-nums;}
+  .est small{display:block;font-weight:500;color:var(--muted);font-size:12px;}
+  .cat{font-size:14px;color:var(--muted);font-weight:500;}
+  .tm{font-weight:600;overflow-wrap:anywhere;}
+  .grow.done .tm.win,.tm.win{color:var(--mint);font-weight:700;opacity:1;}
+  .tm.win::after{content:" ✓";}
+  .wh{display:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .st{display:flex;flex-direction:column;gap:3px;align-items:flex-start;}
+  .badge{display:inline-block;padding:1px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);}
+  .badge.playing{background:var(--mint);color:var(--mint-ink);border-color:var(--mint);font-weight:700;}
+  .badge.called{color:var(--gold);border-color:var(--gold);font-weight:700;}
+  .badge.done{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;}
+  .when{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .score{font:800 22px 'Barlow Condensed',sans-serif;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);}
+  .grow.playing .score{color:var(--mint);}
+  .score.none{color:var(--muted);font:500 16px 'Barlow',sans-serif;}
+  .brk{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}
+  .brk::before,.brk::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.4;}
+
+  @media (max-width:820px){
+    .table{background:none;border:0;border-radius:0;overflow:visible;}
+    .ghead{display:none;}
+    .grow{grid-template-columns:auto 1fr auto;grid-template-areas:"g e s" "c c c" "a a a" "b b b" "w w sc";gap:4px 10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;}
+    .grow:last-child{border-bottom:1px solid var(--line);}
+    .grow.playing{border-color:var(--mint);box-shadow:0 0 0 3px rgba(62,240,176,.12);background:var(--card);}
+    .grow.done{opacity:.8;}
+    .grow > [data-c="g"]{grid-area:g;} .grow > [data-c="e"]{grid-area:e;align-self:center;} .grow > [data-c="s"]{grid-area:s;justify-self:end;}
+    .grow > [data-c="c"]{grid-area:c;font-size:13px;} .grow > [data-c="a"]{grid-area:a;font-size:16px;} .grow > [data-c="b"]{grid-area:b;font-size:16px;}
+    .grow > [data-c="w"]{grid-area:w;align-self:center;display:block;font-size:12.5px;color:var(--muted);} .grow > [data-c="sc"]{grid-area:sc;font-size:28px;}
+    .grow > [data-c="b"]::before{content:"vs ";color:var(--muted);font-weight:400;}
+    .est small{display:inline;margin-left:6px;}
+    .grow .st{flex-direction:row;align-items:center;}
+    .grow .st .when{display:none;}
+    .brk{border:0;padding:6px 2px 14px;}
+  }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site"><div class="wrap">
+  <a class="brand" href="index.html"><img id="brandImg" src="logo.png" alt="Mindoro Pickleball Org. logo"><span>MPO Cup 2026</span></a>
+  <div class="links">
+    <a class="site" href="index.html">Event site</a>
+    <a id="tabSched" href="schedule.html" aria-current="page"><span class="d1">Day 1&nbsp;</span>Schedule</a>
+    <a id="tabBoard" href="scoreboard.html"><span class="d1">Day 1&nbsp;</span>Scoreboard</a>
+  </div>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kick" id="evTitle">MPO Cup 2026</div>
+    <h1>Day 1 <em>Schedule</em></h1>
+    <div class="sub" id="evSub">Loading…</div>
+  </div>
+  <div class="live"><span class="dot off" id="liveDot"></span><span id="liveTxt">Connecting…</span></div>
+</div></header>
+<div class="wrap">
+  <div class="note" id="note" hidden>That link was for an earlier session. Showing today’s schedule instead.</div>
+  <div class="stats" id="stats"></div>
+  <div class="tools" id="tools" hidden>
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search a player or team name" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search by name">
+      <button id="qClear" type="button" aria-label="Clear search">×</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="resline"><span id="resTxt"></span><button id="clearAll" type="button" hidden>Clear filters</button></div>
+  </div>
+  <div class="table" id="table" role="table" aria-label="Game schedule"></div>
+</div>
+<div class="foot"><img src="logo.png" alt=""><span id="upd"></span><span class="u">Mindoro Pickleball Org Cup 2026 · Powered by PickleManage</span></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  firebase.initializeApp({
+    apiKey: "AIzaSyB4IiCCQHtGeIT44n71oGlKk7PIOSWxfg8", authDomain: "ccpc-1943f.firebaseapp.com",
+    projectId: "ccpc-1943f", storageBucket: "ccpc-1943f.firebasestorage.app",
+    messagingSenderId: "904942754236", appId: "1:904942754236:web:aecbec51d5cd0b745b33b9"
+  });
+  const db = firebase.firestore();
+  try { db.settings({ experimentalAutoDetectLongPolling: true, merge: true }); } catch(e){}
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const DEFAULT_LOGO = document.getElementById('brandImg').src;
+  let sched = null, status = {}, selCats = new Set(), query = '', events = [], curId = null, unsubS = null, unsubT = null;
+
+  /* ---------- helpers ---------- */
+  function fmtMin(m){ m = ((Math.round(m) % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60; return `${h % 12 || 12}:${String(mm).padStart(2,'0')} ${h < 12 ? 'AM' : 'PM'}`; }
+  const fmtMs = ms => new Date(ms).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+  const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const words = s => fold(s).match(/[a-z0-9]+/g) || [];
+  function lev(a, b){
+    if (a === b) return 0; const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+    let prev = Array.from({ length:n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++){ const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); prev = cur; }
+    return prev[n];
+  }
+  function tokMatch(q, t){
+    if (t.startsWith(q)) return true;
+    if (q.length >= 3 && t.includes(q)) return true;
+    const tol = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0; if (!tol) return false;
+    return lev(q, t.slice(0, q.length)) <= tol || lev(q, t) <= tol;
+  }
+  const qTokens = () => words(query);
+  function gameMatches(g, toks){
+    if (!toks.length) return true;
+    const ws = words([g.no, ...(g.t1 || []), ...(g.t2 || [])].join(' '));
+    return toks.every(q => ws.some(t => tokMatch(q, t)));
+  }
+  function hl(text, toks){
+    const s = String(text || ''); if (!toks.length) return esc(s);
+    return s.split(/([A-Za-z0-9\u00C0-\u024F]+)/).map((p, i) => (i % 2 && toks.some(q => tokMatch(q, fold(p)))) ? `<mark>${esc(p)}</mark>` : esc(p)).join('');
+  }
+
+  /* ---------- load: the current session only ----------
+     1) The live queue's session (pkl-queue-session/state), when this page is allowed to read it.
+     2) Otherwise the schedule the scheduler marked isCurrent when it last published.
+     Schedules from past or other sessions are never shown, even with an old ?e= link. */
+  const urlId = new URLSearchParams(location.search).get('e');
+  let unsubCur = null, noticeShown = false;
+  function setLive(ok, txt){ $('liveDot').classList.toggle('off', !ok); $('liveTxt').textContent = txt; }
+  function useCurrent(id){
+    if (!id){ if (unsubS) unsubS(); if (unsubT) unsubT(); unsubS = unsubT = null; curId = null; sched = null; return emptyAll(); }
+    if (urlId && urlId !== id && !noticeShown){ noticeShown = true; $('note').hidden = false; }
+    if (id !== curId) open(id);
+  }
+  let unsubM = null;
+  function watchMarked(){
+    if (unsubM) return;
+    unsubM = db.collection('pkl-public-schedules').where('isCurrent', '==', true).onSnapshot(snap => {
+      const docs = snap.docs.slice().sort((a, b) => (b.data().updatedAtMs || 0) - (a.data().updatedAtMs || 0));
+      useCurrent(docs.length ? docs[0].id : null);
+    }, fail);
+  }
+  function init(){
+    unsubCur = db.collection('pkl-queue-session').doc('state').onSnapshot(s => {
+      const id = s.exists ? (s.data().currentSessionId || null) : null;
+      if (id){ if (unsubM){ unsubM(); unsubM = null; } useCurrent(id); } else watchMarked();
+    }, () => watchMarked());
+  }
+  function fail(err){
+    setLive(false, 'Offline');
+    $('evSub').textContent = '';
+    $('table').innerHTML = `<div class="empty"><b>The schedule isn’t available right now</b>${err && err.code === 'permission-denied' ? 'It hasn’t been published yet.' : 'Check your connection and try again.'}</div>`;
+  }
+  function emptyAll(){
+    setLive(false, 'No schedule yet'); $('evSub').textContent = ''; $('tools').hidden = true; $('stats').innerHTML = ''; $('upd').textContent = '';
+    $('table').innerHTML = '<div class="empty"><b>No schedule for today’s session yet</b>Check back soon.</div>';
+  }
+
+  function open(id){
+    if (unsubS) unsubS(); if (unsubT) unsubT();
+    curId = id; sched = null; status = {}; selCats.clear();
+    try { if (location.search) history.replaceState(null, '', location.pathname); } catch(e){}  // always the current session: keep the link clean
+    unsubS = db.collection('pkl-public-schedules').doc(id).onSnapshot(s => {
+      if (!s.exists){ sched = null; $('tools').hidden = true; $('stats').innerHTML = ''; $('table').innerHTML = '<div class="empty"><b>No schedule for today’s session yet</b>Check back soon. This page updates on its own.</div>'; $('upd').textContent = ''; setLive(false, 'Waiting for schedule'); return; }
+      sched = s.data(); setLive(true, 'Live'); render();
+    }, fail);
+    unsubT = db.collection('pkl-public-status').doc(id).onSnapshot(s => { status = s.exists ? (s.data().games || {}) : {}; render(); }, () => {});
+  }
+
+  /* ---------- render ---------- */
+  function stateOf(g){ const s = status[g.no]; return s ? s.s : 'upcoming'; }
+  function render(){
+    if (!sched) return;
+    const games = sched.games || [];
+    document.title = 'Day 1 Schedule · ' + (sched.eventName || 'MPO Cup 2026');
+    $('evTitle').textContent = sched.eventName || 'MPO Cup 2026';
+    $('evSub').textContent = [sched.dateText, sched.venue].filter(Boolean).join(' · ');
+    $('tools').hidden = !games.length;
+    const counts = { playing:0, done:0 }; games.forEach(g => { const s = stateOf(g); if (counts[s] !== undefined) counts[s]++; });
+    const last = games.reduce((m, g) => Math.max(m, g.startMin + (sched.minutes || 0)), 0);
+    $('stats').innerHTML = [[games.length, 'games'], [games.length ? fmtMin(games[0].startMin) : '–', 'first game'], [games.length ? fmtMin(last) : '–', 'est. finish'], [counts.playing, 'playing now'], [counts.done, 'finished']]
+      .map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+
+    // category chips
+    const cats = {}; games.forEach(g => { cats[g.cat] = (cats[g.cat] || 0) + 1; });
+    const names = Object.keys(cats).sort((a, b) => a.localeCompare(b));
+    [...selCats].forEach(c => { if (!cats[c]) selCats.delete(c); });
+    $('chips').innerHTML = `<button class="chip" data-cat="" aria-pressed="${selCats.size === 0}">All<span class="n">${games.length}</span></button>` +
+      names.map(n => `<button class="chip" data-cat="${esc(n)}" aria-pressed="${selCats.has(n)}">${esc(n)}<span class="n">${cats[n]}</span></button>`).join('');
+
+    const toks = qTokens();
+    const shown = games.filter(g => (!selCats.size || selCats.has(g.cat)) && gameMatches(g, toks));
+    const filtered = toks.length > 0 || selCats.size > 0;
+    $('resTxt').textContent = filtered ? `${shown.length} of ${games.length} games` : '';
+    $('clearAll').hidden = !filtered;
+
+    if (!games.length){ $('table').innerHTML = '<div class="empty"><b>No games yet</b>The schedule is being prepared.</div>'; return; }
+    if (!shown.length){ $('table').innerHTML = '<div class="empty"><b>No games found</b>Try a different spelling or clear the filters.</div>'; return; }
+
+    let h = '<div class="ghead" role="row"><div role="columnheader">Game</div><div role="columnheader">Est. start</div><div role="columnheader">Category</div><div role="columnheader">Team 1</div><div role="columnheader">Team 2</div><div role="columnheader">Status</div><div role="columnheader" style="text-align:right">Score</div></div>';
+    const brk = sched.break;
+    shown.forEach(g => {
+      if (!filtered && brk && brk.beforeNo === g.no) h += `<div class="brk"><span>Break · ${fmtMin(brk.atMin)} – ${fmtMin(brk.atMin + brk.minutes)}</span></div>`;
+      const st = status[g.no] || {}, s = st.s || 'upcoming';
+      const label = { upcoming:'Upcoming', called:'Called', playing:'Playing', done:'Done' }[s] || 'Upcoming';
+      let when = '';
+      if (s === 'playing' && st.st) when = 'Started ' + fmtMs(st.st);
+      else if (s === 'done') when = (st.st ? fmtMs(st.st) : '') + (st.st && st.en ? ' – ' : '') + (st.en ? fmtMs(st.en) : '');
+      const sc = s === 'done' && st.a != null && st.b != null ? `${esc(st.a)} – ${esc(st.b)}` : '';
+      const w1 = s === 'done' && st.w === 'team1', w2 = s === 'done' && st.w === 'team2';
+      h += `<div class="grow ${s}" role="row">
+        <div class="gno" data-c="g" role="cell">${hl(g.no, toks)}</div>
+        <div class="est" data-c="e" role="cell">${fmtMin(g.startMin)}<small>est.</small></div>
+        <div class="cat" data-c="c" role="cell">${esc(g.cat)}</div>
+        <div class="tm ${w1 ? 'win' : ''}" data-c="a" role="cell">${(g.t1 || []).map(n => hl(n, toks)).join(' &amp; ')}</div>
+        <div class="tm ${w2 ? 'win' : ''}" data-c="b" role="cell">${(g.t2 || []).map(n => hl(n, toks)).join(' &amp; ')}</div>
+        <div class="st" data-c="s" role="cell"><span class="badge ${s}">${label}</span>${when ? `<span class="when">${when}</span>` : ''}</div>
+        <div class="wh" data-c="w" role="cell">${when}</div>
+        <div class="score ${sc ? '' : 'none'}" data-c="sc" role="cell">${sc || '–'}</div></div>`;
+    });
+    $('table').innerHTML = h;
+    const u = sched.updatedAtMs ? 'Schedule updated ' + new Date(sched.updatedAtMs).toLocaleString([], { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }) + '. Start times are estimates.' : 'Start times are estimates.';
+    $('upd').textContent = u;
+  }
+
+  /* ---------- controls ---------- */
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return; const c = b.dataset.cat;
+    if (!c) selCats.clear(); else if (selCats.has(c)) selCats.delete(c); else selCats.add(c);
+    render();
+  });
+  let qT = null;
+  $('q').addEventListener('input', e => { query = e.target.value; $('searchBox').classList.toggle('has', !!query); clearTimeout(qT); qT = setTimeout(render, 120); });
+  $('qClear').addEventListener('click', () => { $('q').value = ''; query = ''; $('searchBox').classList.remove('has'); render(); $('q').focus(); });
+  $('clearAll').addEventListener('click', () => { $('q').value = ''; query = ''; $('searchBox').classList.remove('has'); selCats.clear(); render(); });
+
+  init();
+})();
+</script>
+</body>
+</html>
