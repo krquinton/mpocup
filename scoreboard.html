@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#04130d">
 <link rel="icon" href="logo.png">
-<title>Day 2 Scoreboard · MPO Cup 2026</title>
+<title>Day 1 Scoreboard · MPO Cup 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@
   @media (max-width:640px){
     .wrap{padding:0 16px;}
     nav.top .wrap{height:64px;}
-    nav.top .brand span,nav.top .links .site{display:none;}
+    nav.top .brand span,nav.top .links .site,nav.top .links .d1{display:none;}
     nav.top .brand img{height:40px;}
     nav.top .links{gap:18px;}
     nav.top .links a{height:64px;}
@@ -107,15 +107,6 @@
   .none{padding:22px 16px;text-align:center;color:var(--muted);font-size:14px;}
   .legend{font-size:13px;color:var(--muted);margin:4px 0 0;}
   @media (max-width:520px){ .hide-s{display:none;} td,th{padding-left:6px;padding-right:6px;} }
-
-  /* day switch */
-  nav.top .days{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--soft);}
-  nav.top .days a{height:auto;padding:5px 14px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--muted);}
-  nav.top .days a[aria-current="true"]{background:var(--mint);color:var(--mint-ink);box-shadow:none;}
-  nav.top .days a:not([aria-current="true"]):hover{color:#fff;background:rgba(62,240,176,.1);}
-  @media (max-width:640px){ nav.top .links{gap:14px;} nav.top .days a{padding:5px 11px;} }
-  @media (max-width:380px){ nav.top .brand img{height:32px;} nav.top .links{gap:10px;} nav.top .links a{font-size:.88rem;} nav.top .days a{padding:5px 9px;} .hero h1{font-size:2.5rem;} }
-  @media (max-width:350px){ nav.top .brand{display:none;} nav.top .wrap{justify-content:center;} }
 </style>
 </head>
 <body>
@@ -123,15 +114,14 @@
   <a class="brand" href="index.html"><img id="brandImg" src="logo.png" alt="Mindoro Pickleball Org. logo"><span>MPO Cup 2026</span></a>
   <div class="links">
     <a class="site" href="index.html">Event site</a>
-    <a id="tabSched" href="schedule.html">Schedule</a>
-    <a id="tabBoard" href="scoreboard.html" aria-current="page">Scoreboard</a>
-    <div class="days" role="group" aria-label="Tournament day"><a href="day1-scoreboard.html">Day 1</a><a href="scoreboard.html" aria-current="true">Day 2</a></div>
+    <a id="tabSched" href="schedule.html"><span class="d1">Day 1&nbsp;</span>Schedule</a>
+    <a id="tabBoard" href="scoreboard.html" aria-current="page"><span class="d1">Day 1&nbsp;</span>Scoreboard</a>
   </div>
 </div></nav>
 <header class="hero"><div class="wrap">
   <div>
     <div class="kick" id="evTitle">MPO Cup 2026</div>
-    <h1>Day 2 <em>Scoreboard</em></h1>
+    <h1>Day 1 <em>Scoreboard</em></h1>
     <div class="sub" id="evSub">Loading…</div>
   </div>
   <div class="live"><span class="dot off" id="liveDot"></span><span id="liveTxt">Connecting…</span></div>
@@ -165,7 +155,6 @@
   try { db.settings({ experimentalAutoDetectLongPolling: true, merge: true }); } catch(e){}
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const DAY1_ID = 'SFjwTqGjGIRvkDpnuwsv';  // Day 1 is archived in day1-scoreboard.html
   const DEFAULT_LOGO = $('brandImg').src;
 
   let sched = null, board = null, status = {}, selCats = new Set(), query = '', events = [], curId = null, unsubs = [];
@@ -205,10 +194,9 @@
   let unsubCur = null, unsubM = null, noticeShown = false;
   function waiting(){
     setLive(false, 'Waiting for results'); $('tools').hidden = true; $('legend').hidden = true; $('upd').textContent = '';
-    $('board').innerHTML = '<div class="empty"><b>Day 2 standings will show here</b>Results appear once the first Day 2 game is finished. This page updates on its own.<br><br><a href="day1-scoreboard.html">See Day 1 results</a></div>';
+    $('board').innerHTML = '<div class="empty"><b>No scoreboard for today’s session yet</b>Check back soon. This page updates on its own.</div>';
   }
   function useCurrent(id){
-    if (id === DAY1_ID) id = null;  // Day 2 page: wait for the Day 2 session
     if (!id){ unsubs.forEach(u => u()); unsubs = []; curId = null; sched = null; board = null; $('evSub').textContent = ''; return waiting(); }
     if (urlId && urlId !== id && !noticeShown){ noticeShown = true; $('note').hidden = false; }
     if (id !== curId) open(id);
@@ -216,7 +204,7 @@
   function watchMarked(){
     if (unsubM) return;
     unsubM = db.collection('pkl-public-schedules').where('isCurrent', '==', true).onSnapshot(snap => {
-      const docs = snap.docs.filter(d => d.id !== DAY1_ID).sort((a, b) => (b.data().updatedAtMs || 0) - (a.data().updatedAtMs || 0));
+      const docs = snap.docs.slice().sort((a, b) => (b.data().updatedAtMs || 0) - (a.data().updatedAtMs || 0));
       useCurrent(docs.length ? docs[0].id : null);
     }, fail);
   }
@@ -255,7 +243,7 @@
     if (!sched && !board) return waiting();
     setLive(true, 'Live');
     const info = sched || board || {};
-    document.title = 'Day 2 Scoreboard · ' + (info.eventName || 'MPO Cup 2026');
+    document.title = 'Day 1 Scoreboard · ' + (info.eventName || 'MPO Cup 2026');
     $('evTitle').textContent = info.eventName || 'MPO Cup 2026';
     $('evSub').textContent = [info.dateText, info.venue].filter(Boolean).join(' · ');
     const all = groups();
